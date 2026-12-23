@@ -1,0 +1,131 @@
+# CZ-LYRA Dual-Engine Host Simulator Verification Suite
+wait 900
+expect engine 0
+expect cz_slot 0
+expect page 0
+
+# 1. Play 6-voice CZ-PHASE chord on C00 & capture Casio green LCD + live PD scope
+wav cz_phase.wav
+midi 90 30 6C
+midi 90 37 68
+midi 90 3C 6C
+midi 90 40 70
+midi 90 43 6E
+midi 90 47 6A
+wait 140
+expect voices 6
+shot screen-cz.png
+wait 420
+midi 80 30 00
+midi 80 37 00
+midi 80 3C 00
+midi 80 40 00
+midi 80 43 00
+midi 80 47 00
+wait 440
+wavstop
+expect peak_db_min -26
+
+# 2. Edit & save CZ user slot U02 (cz_slot = 66)
+tap EDIT
+wait 50
+expect page 1
+turn K1 1
+wait 50
+expect dirty 1
+shot screen-cz-edit.png
+tap SAVE
+wait 40
+expect savemode 1
+turn PRESET 2
+wait 40
+tap SAVE
+wait 80
+expect savemode 0
+expect dirty 0
+expect cz_slot 66
+
+# 3. Press SEQ -> INSTANTLY SWITCH TO LYRA-KS!
+tap SEQ
+wait 100
+expect engine 1
+expect page 0
+expect ly_slot 0
+
+# 4. Play 6-voice Karplus-Strong harp/guitar chord on L00 & capture vibrating 6-string harp!
+wav lyra_ks.wav
+midi 90 30 6C
+midi 90 37 68
+midi 90 3C 6E
+midi 90 40 70
+midi 90 43 6A
+midi 90 47 6C
+wait 140
+expect voices 6
+shot screen-lyra.png
+wait 480
+midi 80 30 00
+midi 80 37 00
+midi 80 3C 00
+midi 80 40 00
+midi 80 43 00
+midi 80 47 00
+wait 480
+wavstop
+expect peak_db_min -26
+
+# 5. Inspect LYRA-KS Chorus page, tweak & save LYRA user slot U03 (ly_slot = 39), then REBOOT!
+tap FX
+wait 50
+expect page 3
+turn K4 4
+wait 50
+expect dirty 1
+shot screen-lyra-fx.png
+tap SAVE
+wait 40
+expect savemode 1
+turn PRESET 3
+wait 40
+tap SAVE
+wait 80
+expect savemode 0
+expect dirty 0
+expect ly_slot 39
+
+# 6. Reboot -> verifies BOTH active engine (LYRA-KS) AND both engines' user slots persisted!
+reboot
+wait 900
+expect engine 1
+expect ly_slot 39
+expect cz_slot 66
+
+# 7. Press SEQ -> switch cleanly back to CZ-PHASE and test built-in demos!
+tap SEQ
+wait 80
+expect engine 0
+expect cz_slot 66
+tap PLAY
+wait 60
+expect demo 1
+wav cz_demo.wav
+wait 600
+wavstop
+expect peak_db_min -26
+tap PLAY
+wait 40
+expect demo 0
+
+tap SEQ
+wait 80
+expect engine 1
+tap PLAY
+wait 60
+expect demo 1
+wav lyra_demo.wav
+wait 600
+wavstop
+expect peak_db_min -26
+tap PLAY
+wait 40
+expect demo 0

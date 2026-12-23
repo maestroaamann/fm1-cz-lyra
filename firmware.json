@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "cz-lyra",
+  "name": "CZ-LYRA",
+  "author": "Maestro Aamann",
+  "license": "MPL-2.0",
+  "tagline": "Dual-engine FM-1 synth combining full CZ-PHASE (8-voice Casio Phase Distortion) and full LYRA-KS (6-voice Karplus-Strong) with instant SEQ switching",
+  "description": "Dual-engine synthesizer for M-VAVE FM-1 uniting the complete 8-voice CZ-PHASE (1984 Casio CZ Phase Distortion with all 8 waveforms, 5 line modes, DCW/DCA/DCO envelopes, and 64 factory presets) and the complete 6-voice LYRA-KS (polyphonic Karplus-Strong physical modeling with 6 exciters, quad-phase stereo chorus, ping-pong tape delay, Dattorro reverb, and 36 factory presets) in one firmware. Switch engines instantly with the SEQ button, with 64 persistent user slots per engine (228 total presets) and dedicated Casio green LCD and LYRA amber-gold interfaces.",
+  "tags": ["synth", "midi", "ambient", "chords"],
+  "install": "https://github.com/maestroaamann/fm1-cz-lyra/releases/latest",
+  "source": "https://github.com/maestroaamann/fm1-cz-lyra",
+  "screenshot": "docs/img/screen-cz.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["bluetooth-midi", "usb-audio-in", "usb-audio-out", "velocity", "pressure", "screen-reader", "companion"]
+  }
+}

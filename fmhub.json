@@ -1,0 +1,10 @@
+{
+  "displayname": "CZ-LYRA",
+  "what": "Dual-engine FM-1 synth combining the complete 8-voice CZ-PHASE (Casio Phase Distortion, 64 presets) and 6-voice LYRA-KS (Karplus-Strong plucked strings, lush chorus, delay, reverb, 36 presets) with instant one-button switching and 128 user slots.",
+  "author": "Maestro Aamann",
+  "kinds": [
+    "synth"
+  ],
+  "image": "docs/img/screen-cz.png",
+  "color": "#8EBA76"
+}
