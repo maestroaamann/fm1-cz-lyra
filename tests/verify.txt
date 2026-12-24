@@ -74,7 +74,7 @@ wait 480
 wavstop
 expect peak_db_min -26
 
-# 5. Inspect LYRA-KS Chorus page, tweak & save LYRA user slot U03 (ly_slot = 39), then REBOOT!
+# 5. Inspect LYRA-KS Chorus page, tweak & save LYRA user slot U03 (ly_slot = 67), then REBOOT!
 tap FX
 wait 50
 expect page 3
@@ -91,13 +91,13 @@ tap SAVE
 wait 80
 expect savemode 0
 expect dirty 0
-expect ly_slot 39
+expect ly_slot 67
 
 # 6. Reboot -> verifies BOTH active engine (LYRA-KS) AND both engines' user slots persisted!
 reboot
 wait 900
 expect engine 1
-expect ly_slot 39
+expect ly_slot 67
 expect cz_slot 66
 
 # 7. Press SEQ -> switch cleanly back to CZ-PHASE and test built-in demos!

@@ -10,8 +10,8 @@
 #include <stdint.h>
 
 #define LYRA_VOICES   6u
-#define LYRA_NPRESETS 64u       /* 00..63 total saveable slots */
-#define LYRA_NFACTORY 36u       /* 00..35 factory voiced presets (>= 32) */
+#define LYRA_NPRESETS 128u      /* 64 factory (L00..L63) + 64 user (U00..U63) */
+#define LYRA_NFACTORY 64u       /* L00..L63 factory voiced presets */
 
 /* Exciter types */
 enum {
